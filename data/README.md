@@ -1,14 +1,22 @@
-# Data acquisition (Task 2)
+# Data acquisition and preparation
 
 Candidate source: https://www.dukascopy.com/swiss/english/marketwatch/historical/
 
-From repository root, with Node.js/npm installed, use the proposed downloader commands (verify options against `npx dukascopy-node --help` first):
+Daily UTC bid OHLC, BTC/USD and XAU/USD, requested 2020-01-01 to 2026-11-30 inclusive. Downloader documentation: https://www.dukascopy-node.app/config/cli and https://www.dukascopy-node.app/output-formats.
 
-```sh
-npx dukascopy-node -i btcusd -from 2020-01-01 -to 2026-12-01 -t d1 -f csv -dir ./data/raw --retries 3
-npx dukascopy-node -i xauusd -from 2020-01-01 -to 2026-12-01 -t d1 -f csv -dir ./data/raw --retries 3
+## Reproduce
+
+Install Python 3.10+ and Node.js/npm. From repo root:
+
+```bash
+python3 -m unittest discover -s tests -v
+VERSION=$(npm view dukascopy-node version)
+python3 src/Python/download_data.py --version "$VERSION"
+python3 src/Python/prepare_data.py
 ```
 
-Record provider, instrument, bid/ask quote convention, time zone, downloader version, acquisition time, date coverage and redistribution terms in a manifest. Verify end date is no later than 2026-11-30. Preserve original files unchanged and do not commit raw prices until redistribution rights are confirmed. Provider volume is not global volume. No synthetic data substitutes for actual market data.
+The downloader records the exact version and hashes, refuses to overwrite raw files and waits for both instruments before saving. Verify that provider terms permit this acquisition and intended research use. Do not redistribute raw prices without confirming rights.
 
-Before modeling: check coverage, duplicates, timestamps, OHLC consistency, missing sessions and price anomalies; keep each asset's calendar. Do not inspect final holdout behavior for model selection.
+Outputs: data/raw/{btcusd,xauusd}.csv and manifests, separate train/validation/test processed CSVs, results/data_quality.json. Data files are ignored in Git. Do not open test prices while selecting models. Review the [acceptance gate](quality_checklist.md); calendar verification is still manual.
+
+The downloader has not been executed successfully against the live provider in this environment (DNS resolution failed). No historical data or empirical results are committed yet. Synthetic unit-test rows are solely for software testing.
