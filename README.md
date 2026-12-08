@@ -2,20 +2,15 @@
 
 **Statistical Characterization and Market-Specific Time Series Forecasting of Bitcoin and Gold**
 
-AMSI51TSA — Time Series Forecasting, academic year 2026–2027.
-
-## Research objective
-Investigate whether identifying statistical characteristics before selecting forecasting models improves one-session-ahead forecasts for BTC/USD and XAU/USD. Compare market-specific model selection with a common model-family approach and naïve forecasts. Profitability is a secondary research outcome, not an assumption.
+AMSI51TSA — Time Series Forecasting, 2026–2027.
 
 ## Start here
-- [Roadmap](ROADMAP.md)
-- [Research protocol](literature_review/research_protocol.md)
-- [Literature review](literature_review/README.md)
-- [Data collection](data/README.md)
-- [Mathematical foundations](mathematical_theory/README.md)
+- [Progress dashboard](PROGRESS.md): implementation vs evidence status.
+- [Research roadmap](ROADMAP.md): milestones and deadlines.
+- [Runbook](RUNBOOK.md): reproduce the gated pipeline.
+- [Research protocol](literature_review/research_protocol.md) and [literature evidence](literature_review/evidence_notes.md).
+- [Mathematical derivations](mathematical_theory/derivations.md), [learning guide](notebooks/README.md).
+- [Experiment settings](config/experiment.json), [report outline](report/README.md), [presentation plan](presentation/README.md).
 
-## Methodology
-Python for collection, preparation, nonlinear forecasting and backtesting; R for course-based statistical analysis and classical forecasting. Use chronological training (2020–2024), validation (2025) and final testing (January–November 2026), subject to actual verified coverage. Do not tune on the final test period. Use real data only for empirical claims.
-
-## Current status
-Task 1: research foundation in progress. Lecturer approval, data acquisition and empirical validation are pending. No trading model is deployed.
+## Research objective
+Investigate whether market-specific model-family selection improves held-out one-session-ahead log-return forecasts over a common model-family rule and a naïve forecast. Use Python for collection, preparation, nonlinear features and evaluation; R for statistical TSA. Chronological training 2020–2024, validation 2025, final test January–November 2026. No real data, model scores or profits are claimed until verified. Read the dashboard for current blockers.

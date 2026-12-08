@@ -2,27 +2,23 @@
 
 Updated: 2026-12-08
 
+**Implementation draft, not completed empirical research.** The full pipeline source is provided through Task 10, with gates for real data and model validation. No empirical results were generated in this environment.
+
 | Task | Status | Review |
 |---|---|---|
-| 1. Research foundation | Protocol and literature evidence notes drafted; lecturer approval pending | [Protocol](literature_review/research_protocol.md), [evidence notes](literature_review/evidence_notes.md) |
-| 2. Data collection | Downloader implemented; live acquisition blocked by network access in the execution environment | [Acquisition guide](data/README.md), [download script](src/Python/download_data.py) |
-| 3. Data preparation | Validation and transformation code drafted; awaits verified prices | [Preparation script](src/Python/prepare_data.py), [quality checklist](data/quality_checklist.md) |
-| 4–5. EDA and characterization | Not started on real data | [Course alignment](mathematical_theory/README.md) |
-| 6–10. Modeling, testing, report | Not started; dependent on validated data and locked protocol | [Roadmap](ROADMAP.md) |
+| 1 Research foundation | Draft protocol and literature evidence; lecturer approval and full-text extraction pending | [Protocol](literature_review/research_protocol.md), [evidence](literature_review/evidence_notes.md) |
+| 2 Data collection | Downloader available; actual acquisition blocked by DNS/network | [Data guide](data/README.md) |
+| 3 Preparation | Validation and split code available; real quality review pending | [Acceptance gate](data/quality_checklist.md) |
+| 4 EDA | Training-only R analysis drafted; unexecuted | [R script](src/R/characterize.R) |
+| 5 Characterization | Derivations and diagnostic code drafted; unexecuted | [Theory](mathematical_theory/derivations.md) |
+| 6 Statistical modeling | Fixed R candidate forecasts drafted; unexecuted | [Forecast script](src/R/forecast.R) |
+| 7 Predictive information | Training mutual information and OHLC ablation drafted; external data optional, not acquired | [Python script](src/Python/nonlinear.py) |
+| 8 Advanced modeling | RF and common/local selection lock drafted; unexecuted | [Evaluation](src/Python/evaluate.py) |
+| 9 Evaluation and backtest | Metrics, paired bootstrap, cost scenarios and equity plots drafted; unexecuted | [Evaluation](src/Python/evaluate.py) |
+| 10 Report and presentation | Result generator and report/slide outlines drafted; final deliverables pending real evidence | [Report](report/README.md), [Slides](presentation/README.md) |
 
-## Evidence and blockers
+## Next executable checkpoint
 
-- The references were checked against publisher/research-index records on 2026-12-08. The evidence notes identify what remains to verify from complete papers.
-- Attempted an HTTPS connection to datafeed.dukascopy.com; DNS resolution failed in the execution environment. No market dataset was acquired.
-- The code is a reproducible acquisition/preparation implementation, not evidence that live downloading works. Run the tests and actual download in a network-enabled environment.
-- No real-data EDA, predictions, model scores or backtesting profit/loss are claimed.
-- Lecturer approval, complete paper extraction, provider data coverage and redistribution rights remain pending.
+[Runbook](RUNBOOK.md). Market-data DNS failed for datafeed.dukascopy.com and other tested hosts, and Rscript is absent from the current environment. No synthetic data are used as evidence. A network-enabled machine with R is required for the actual run. Source code is unverified until the software tests and end-to-end validation succeed.
 
-## Review order
-
-1. Open this file to see task status.
-2. Read the protocol and literature evidence notes.
-3. Review the data pipeline and the checkpoint outputs under results/ after a real run.
-4. Review the course-specific notebooks when empirical stages are complete.
-
-Progress changes are recorded through Git commits. Do not mark an empirical phase complete until the artifacts exist and pass its checks.
+Lecturer approval, data-use terms, trading calendar confirmation, full article extraction, final report and slides remain pending. Do not mark tasks complete based on code alone.

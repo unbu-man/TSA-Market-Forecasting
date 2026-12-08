@@ -1,0 +1,12 @@
+{
+  "btcusd": {
+    "approved": false,
+    "sha256": "replace with matching data_quality.json hash",
+    "evidence": "Document actual provider sessions, gaps and boundary coverage."
+  },
+  "xauusd": {
+    "approved": false,
+    "sha256": "replace with matching data_quality.json hash",
+    "evidence": "Document actual provider sessions, gaps and boundary coverage."
+  }
+}
