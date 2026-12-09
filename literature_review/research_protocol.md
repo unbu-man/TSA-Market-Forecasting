@@ -2,7 +2,24 @@
 
 Question: does characterization-first, market-specific model-family selection reduce out-of-sample forecast loss relative to a common model-family selection rule?
 
-Target: one-session-ahead log return r(t+1) = log(P(t+1)/P(t)). Price forecast = P(t) exp(predicted log return), interpreted as a transformed point forecast, not necessarily the conditional mean price.
+## Forecast target
+
+The one-session-ahead logarithmic return is
+
+$
+r_{t+1}=\ln\left(\frac{P_{t+1}}{P_t}\right)
+=\ln(P_{t+1})-\ln(P_t).
+$
+
+Given a predicted log return $\widehat{r}_{t+1}$, the transformed price point forecast is
+
+$
+\widehat{P}_{t+1}=P_t\exp(\widehat{r}_{t+1}).
+$
+
+This is not necessarily the conditional mean price.
+
+## Experimental design
 
 - Assets: BTC/USD, XAU/USD; daily observations; each retains its own trading calendar.
 - Proposed dates: 2020-01-01 through 2026-11-30 inclusive; actual coverage must be verified.
