@@ -47,9 +47,9 @@ The bibliographic details and qualitative findings above were checked against av
 
 The forecast target is
 
-$
+$$
 r_{t+1}=\ln\left(\frac{P_{t+1}}{P_t}\right).
-$
+$$
 
 The zero-return benchmark is $\widehat{r}_{t+1}=0$.
  Assign splits by target observation date. Establish candidate families on training data, use 2025 validation to select common versus local families, and reserve 2026 for final evaluation. Compare MAE per market; choose models by training-scaled validation MASE so scores are comparable across markets. Report all benchmarks and negative results.

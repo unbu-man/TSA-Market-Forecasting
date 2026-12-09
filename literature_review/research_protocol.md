@@ -6,16 +6,16 @@ Question: does characterization-first, market-specific model-family selection re
 
 The one-session-ahead logarithmic return is
 
-$
+$$
 r_{t+1}=\ln\left(\frac{P_{t+1}}{P_t}\right)
 =\ln(P_{t+1})-\ln(P_t).
-$
+$$
 
 Given a predicted log return $\widehat{r}_{t+1}$, the transformed price point forecast is
 
-$
+$$
 \widehat{P}_{t+1}=P_t\exp(\widehat{r}_{t+1}).
-$
+$$
 
 This is not necessarily the conditional mean price.
 
