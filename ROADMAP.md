@@ -1,23 +1,28 @@
 # Research roadmap
 
-| Task | Deliverable | Status |
-|---|---|---|
-| 1 | Research protocol, literature review and lecturer approval | Draft; approval pending |
-| 2 | Real BTC/USD and XAU/USD daily data with provenance | Acquisition pending |
-| 3 | Data quality, cleaning, transformations and splits | Not started |
-| 4 | Independent market EDA | Not started |
-| 5 | Stationarity, autocovariance, trends and roots | Not started |
-| 6 | AR, MA, ARMA and ARIMA | Not started |
-| 7 | Incremental predictive information | Not started |
-| 8 | Nonlinear and market-specific model selection | Not started |
-| 9 | Walk-forward evaluation and $1,000 backtesting | Not started |
-| 10 | Report, reproducible code and presentation | Not started |
+Updated December 10, 2026.
 
-## Deadlines (11:59 PM Cambodia time)
-- 2026-12-19: topic, 2–3 page outline and at least three articles for approval.
-- 2026-12-26: detailed proposal and literature review.
-- 2027-01-09: dataset, EDA and preliminary results.
-- 2027-01-18: report (10–15 pages), source code and slides.
-- 2027-01-19–22: presentation during TD class.
+| Task | Deliverable | Status |
+| --- | --- | --- |
+| 1 | Research protocol, literature review, and lecturer approval | **Ready for review.** The protocol, literature review, and approval outline are drafted. Group and lecturer approval are pending. [Research protocol](literature_review/research_protocol.md) |
+| 2 | Daily BTC/USD and XAU/USD data with provenance | **Acquired and verified.** Both Dukascopy datasets were archived locally with source and file checksums. Permission to share them is pending. [Data sources](data/README.md) |
+| 3 | Data quality, cleaning, transformations, and splits | **Complete.** Verified both trading calendars, calculated log returns, and prepared the chronological training, validation, and holdout splits. [Data preparation code](src/Python/prepare_data.py) |
+| 4 | Exploratory analysis for each market | **Complete.** Generated and interpreted training-period diagnostic and rolling-volatility plots for both markets. [Analysis code](src/R/characterize.R) |
+| 5 | Stationarity, autocovariance, trends, and roots | **Complete.** Ran stationarity tests, examined autocovariance and autocorrelation, fitted trends, and checked characteristic roots. [Derivations](mathematical_theory/derivations.md) |
+| 6 | AR, MA, ARMA, and ARIMA | **Complete.** Fitted and scored the classical models using rolling forecast origins. [R forecasting code](src/R/forecast.R) |
+| 7 | Incremental predictive information | **Complete.** Measured training-period mutual information and compared random forests with lagged returns alone and with added OHLC features. The added features showed no clear holdout gain. [Nonlinear forecasting code](src/Python/nonlinear.py) |
+| 8 | Nonlinear forecasting and market-specific model selection | **Complete.** Ran both random forest candidates. The 2025 validation selected zero return for BTC/USD and the historical mean for XAU/USD. The common rule selected the historical mean. The choices were locked before the holdout. [Evaluation code](src/Python/evaluate.py) |
+| 9 | Walk-forward evaluation and simulated $1,000 backtests | **Complete.** Ran the locked January–November 2026 holdout and paper-trading tests at four transaction-cost levels. The BTC/USD pick reduced return MAE by 0.47%, with an inconclusive uncertainty interval. XAU/USD tied. [Separate December market replay](exploratory/post_holdout_2026-12-09.md) |
+| 10 | Report, reproducible code, and presentation | **Materials ready.** The PDF and Word report, Colab notebook, and slides are saved locally. The TD class presentation is pending. [Reproduction instructions](RUNBOOK.md) |
+
+## Course deadlines
+
+All submission deadlines are 11:59 PM Cambodia time.
+
+- December 19, 2026. Topic, 2–3 page outline, and at least three articles for approval.
+- December 26, 2026. Detailed proposal and literature review.
+- January 9, 2027. Dataset, EDA, and preliminary results.
+- January 18, 2027. Report (10–15 pages), source code, and slides.
+- January 19–22, 2027. Presentation during TD class.
 
 Complete each task's checks before starting dependent work. Record failed experiments as well as successful ones.
