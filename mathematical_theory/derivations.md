@@ -43,8 +43,8 @@ A curve fitting past observations does not establish future predictability.
 $$
 \begin{aligned}
 \mathbb{E}[X_t]&=\mu,\\
-\operatorname{Var}(X_t)&=\gamma(0),\\
-\operatorname{Cov}(X_t,X_{t-k})&=\gamma(k).
+\mathrm{Var}(X_t)&=\gamma(0),\\
+\mathrm{Cov}(X_t,X_{t-k})&=\gamma(k).
 \end{aligned}
 $$
 
@@ -60,11 +60,11 @@ White noise has zero mean, constant variance and zero covariance at nonzero lags
 
 $$
 \mathbb{E}[e_t]=0,\qquad
-\operatorname{Var}(e_t)=\sigma^2
+\mathrm{Var}(e_t)=\sigma^2
 $$
 
 $$
-\operatorname{Cov}(e_t,e_{t-k})=0,\qquad k\ne 0.
+\mathrm{Cov}(e_t,e_{t-k})=0,\qquad k\ne 0.
 $$
 
 Uncorrelatedness need not imply independence.
@@ -78,11 +78,11 @@ $$
 Its variance and autocovariance are
 
 $$
-\operatorname{Var}(Y_t)=t\sigma^2,
+\mathrm{Var}(Y_t)=t\sigma^2,
 $$
 
 $$
-\operatorname{Cov}(Y_t,Y_s)=\min(t,s)\sigma^2.
+\mathrm{Cov}(Y_t,Y_s)=\min(t,s)\sigma^2.
 $$
 
 First differencing yields
@@ -219,20 +219,20 @@ Let $n$ denote the number of evaluation targets and $m$ the number of training r
 **Mean absolute error (MAE):**
 
 $$
-\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|r_i-\widehat{r}_i|.
+\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|r_i-\widehat{r}_i|.
 $$
 
 **Root mean squared error (RMSE):**
 
 $$
-\operatorname{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(r_i-\widehat{r}_i)^2}.
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(r_i-\widehat{r}_i)^2}.
 $$
 
 **Mean absolute scaled error (MASE):**
 
 $$
-\operatorname{MASE}=
-\frac{\operatorname{MAE}}
+\mathrm{MASE}=
+\frac{\mathrm{MAE}}
 {\frac{1}{m-1}\sum_{j=2}^{m}|r_j^{(\mathrm{train})}-r_{j-1}^{(\mathrm{train})}|}.
 $$
 
