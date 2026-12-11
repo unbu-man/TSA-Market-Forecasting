@@ -1,6 +1,6 @@
 # Research roadmap
 
-Updated December 10, 2026.
+Updated December 11, 2026.
 
 | Task | Deliverable | Status |
 | --- | --- | --- |
@@ -12,8 +12,8 @@ Updated December 10, 2026.
 | 6 | AR, MA, ARMA, and ARIMA | **Complete.** Fitted and scored the classical models using rolling forecast origins. [R forecasting code](src/R/forecast.R) |
 | 7 | Incremental predictive information | **Complete.** Measured training-period mutual information and compared random forests with lagged returns alone and with added OHLC features. The added features showed no clear holdout gain. [Nonlinear forecasting code](src/Python/nonlinear.py) |
 | 8 | Nonlinear forecasting and market-specific model selection | **Complete.** Ran both random forest candidates. The 2025 validation selected zero return for BTC/USD and the historical mean for XAU/USD. The common rule selected the historical mean. The choices were locked before the holdout. [Evaluation code](src/Python/evaluate.py) |
-| 9 | Walk-forward evaluation and simulated $1,000 backtests | **Complete.** Ran the locked January–November 2026 holdout and paper-trading tests at four transaction-cost levels. The BTC/USD pick reduced return MAE by 0.47%, with an inconclusive uncertainty interval. XAU/USD tied. [Separate December market replay](exploratory/post_holdout_2026-12-09.md) |
-| 10 | Report, reproducible code, and presentation | **Materials ready.** The report, slides, and notebook are available here. The notebook uses a private input archive. The TD class presentation is pending. [Report PDF](report/tsa-market-forecasting-report-public.pdf), [PowerPoint slides](presentation/tsa-market-forecasting-presentation.pptx), [Colab notebook](notebooks/TSA-Market-Forecasting-Colab.ipynb), [reproduction instructions](RUNBOOK.md) |
+| 9 | Locked 2026 holdout, walk-forward evaluation, and simulated $1,000 backtests | **Complete.** Ran the January–November 2026 holdout with model choices locked before testing and ran the backtests at four transaction-cost levels. The market-specific BTC/USD model lowered mean absolute error by 0.47% versus the common model. The paired 95% interval included zero. For XAU/USD, both approaches chose the historical mean and produced identical forecasts. [Separate December market replay](exploratory/post_holdout_2026-12-09.md) |
+| 10 | Report, reproducible code, and presentation | **Materials ready.** The report, slides, and notebook include the 2026 holdout conclusion. The notebook uses a private input archive. The TD class presentation is pending. [Report PDF](report/tsa-market-forecasting-report-public.pdf), [PowerPoint slides](presentation/tsa-market-forecasting-presentation.pptx), [Colab notebook](notebooks/TSA-Market-Forecasting-Colab.ipynb), [reproduction instructions](RUNBOOK.md) |
 
 ## Course deadlines
 
