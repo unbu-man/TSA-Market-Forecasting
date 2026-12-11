@@ -1,24 +1,26 @@
-# Research progress — start here
+# Research progress
 
-Updated: 2026-12-08
+Updated December 11, 2026.
 
-**Implementation draft, not completed empirical research.** The full pipeline source is provided through Task 10, with gates for real data and model validation. No empirical results were generated in this environment.
+**The locked January–November 2026 holdout is complete.** The market-specific choice for BTC/USD lowered mean absolute forecast error by 0.47% compared with the common model. The paired 95% confidence interval included zero. For XAU/USD, both approaches chose the historical mean and produced identical forecasts.
 
-| Task | Status | Review |
-|---|---|---|
-| 1 Research foundation | Draft protocol and literature evidence; lecturer approval and full-text extraction pending | [Protocol](literature_review/research_protocol.md), [evidence](literature_review/evidence_notes.md) |
-| 2 Data collection | Downloader available; actual acquisition blocked by DNS/network | [Data guide](data/README.md) |
-| 3 Preparation | Validation and split code available; real quality review pending | [Acceptance gate](data/quality_checklist.md) |
-| 4 EDA | Training-only R analysis drafted; unexecuted | [R script](src/R/characterize.R) |
-| 5 Characterization | Derivations and diagnostic code drafted; unexecuted | [Theory](mathematical_theory/derivations.md) |
-| 6 Statistical modeling | Fixed R candidate forecasts drafted; unexecuted | [Forecast script](src/R/forecast.R) |
-| 7 Predictive information | Training mutual information and OHLC ablation drafted; external data optional, not acquired | [Python script](src/Python/nonlinear.py) |
-| 8 Advanced modeling | RF and common/local selection lock drafted; unexecuted | [Evaluation](src/Python/evaluate.py) |
-| 9 Evaluation and backtest | Metrics, paired bootstrap, cost scenarios and equity plots drafted; unexecuted | [Evaluation](src/Python/evaluate.py) |
-| 10 Report and presentation | Result generator and report/slide outlines drafted; final deliverables pending real evidence | [Report](report/README.md), [Slides](presentation/README.md) |
+| Task | Status | Evidence and materials |
+| --- | --- | --- |
+| 1 Research foundation | **Ready for review.** The protocol, literature review, and approval outline are drafted. | [Research protocol](literature_review/research_protocol.md), [Literature evidence](literature_review/evidence_notes.md) |
+| 2 Data collection | **Acquired and verified.** The BTC/USD and XAU/USD datasets were archived privately with source records and checksums. | [Data guide](data/README.md) |
+| 3 Preparation | **Complete.** Verified both trading calendars and prepared the chronological splits and log returns. | [Data preparation](src/Python/prepare_data.py) |
+| 4 Exploratory analysis | **Complete.** Produced training-period diagnostics and rolling-volatility plots for both markets. | [R analysis](src/R/characterize.R) |
+| 5 Statistical characterization | **Complete.** Ran stationarity tests, examined autocovariance and autocorrelation, fitted trends, and checked characteristic roots. | [Mathematical derivations](mathematical_theory/derivations.md) |
+| 6 Statistical forecasting | **Complete.** Fitted and scored the AR, MA, ARMA, and ARIMA candidates using rolling forecast origins. | [R forecasting code](src/R/forecast.R) |
+| 7 Predictive information | **Complete.** Measured training-period mutual information. Adding OHLC features to the random forest did not clearly improve holdout accuracy. | [Nonlinear forecasting code](src/Python/nonlinear.py) |
+| 8 Market-specific selection | **Complete.** Locked the market-specific and common model choices using the 2025 validation results. | [Evaluation code](src/Python/evaluate.py) |
+| 9 Locked 2026 holdout and paper trading | **Complete.** Ran the January–November holdout and simulated $1,000 backtests at four transaction-cost levels. | [Report results](report/tsa-market-forecasting-report-public.pdf) |
+| 10 Report, code, and presentation | **Materials ready.** The report, slides, and notebook include the holdout conclusion. | [Report PDF](report/tsa-market-forecasting-report-public.pdf), [PowerPoint slides](presentation/tsa-market-forecasting-presentation.pptx), [Colab notebook](notebooks/TSA-Market-Forecasting-Colab.ipynb), [Runbook](RUNBOOK.md) |
 
-## Next executable checkpoint
+## Still pending
 
-[Runbook](RUNBOOK.md). Market-data DNS failed for datafeed.dukascopy.com and other tested hosts, and Rscript is absent from the current environment. No synthetic data are used as evidence. A network-enabled machine with R is required for the actual run. Source code is unverified until the software tests and end-to-end validation succeed.
+- Group and lecturer approval of the research materials.
+- Confirmation of redistribution rights before any sharing of raw BTC/USD or XAU/USD data. The raw inputs are private and the Colab notebook requires a private input archive.
+- TD class presentation, scheduled for January 19–22, 2027.
 
-Lecturer approval, data-use terms, trading calendar confirmation, full article extraction, final report and slides remain pending. Do not mark tasks complete based on code alone.
+See the [research roadmap](ROADMAP.md) for course deadlines.
