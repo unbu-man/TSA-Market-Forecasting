@@ -1,13 +1,13 @@
 # Research roadmap
 
-Updated December 11, 2026.
+Updated December 17, 2026.
 
 | Task | Deliverable | Status |
 | --- | --- | --- |
-| 1 | Research protocol, literature review, and lecturer approval | **Ready for review.** The protocol, literature review, and approval outline are drafted. Group and lecturer approval are pending. [Research protocol](literature_review/research_protocol.md) |
+| 1 | Research protocol, literature review, and lecturer approval | **Lecturer approval pending.** The two-page outline and three paper links are ready. The approval email is saved locally as a draft. Group confirmation is also pending. [Research protocol](literature_review/research_protocol.md) |
 | 2 | Daily BTC/USD and XAU/USD data with provenance | **Acquired and verified.** Both Dukascopy datasets were archived locally with source and file checksums. Permission to share them is pending. [Data sources](data/README.md) |
 | 3 | Data quality, cleaning, transformations, and splits | **Complete.** Verified both trading calendars, calculated log returns, and prepared the chronological training, validation, and holdout splits. [Data preparation code](src/Python/prepare_data.py) |
-| 4 | Exploratory analysis for each market | **Complete.** Generated and interpreted training-period diagnostic and rolling-volatility plots for both markets. [Analysis code](src/R/characterize.R) |
+| 4 | Exploratory analysis for each market | **Complete.** The [preliminary results report (PDF)](report/Jan-09-Preliminary-Results/AMSI51TSA_BTC-Gold_Preliminary-Results.pdf) and [editable Word copy](report/Jan-09-Preliminary-Results/AMSI51TSA_BTC-Gold_Preliminary-Results.docx) cover the training data, model diagnostics, and 2026 forecast errors. Raw market data remain private. [Analysis code](src/R/characterize.R) |
 | 5 | Stationarity, autocovariance, trends, and roots | **Complete.** Ran stationarity tests, examined autocovariance and autocorrelation, fitted trends, and checked characteristic roots. [Derivations](mathematical_theory/derivations.md) |
 | 6 | AR, MA, ARMA, and ARIMA | **Complete.** Fitted and scored the classical models using rolling forecast origins. [R forecasting code](src/R/forecast.R) |
 | 7 | Incremental predictive information | **Complete.** Measured training-period mutual information and compared random forests with lagged returns alone and with added OHLC features. The added features showed no clear holdout gain. [Nonlinear forecasting code](src/Python/nonlinear.py) |
@@ -19,9 +19,9 @@ Updated December 11, 2026.
 
 All submission deadlines are 11:59 PM Cambodia time.
 
-- December 19, 2026. Topic, 2–3 page outline, and at least three articles for approval.
+- **December 19, 2026.** Submit the topic and Word outline, send the three papers, and obtain lecturer approval. **Approval is still pending.**
 - December 26, 2026. Detailed proposal and literature review.
-- January 9, 2027. Dataset, EDA, and preliminary results.
+- **January 9, 2027.** The exploratory analysis and separate preliminary results report are complete. The dataset stays private. Submit it through the course channel with the report.
 - January 18, 2027. Report (10–15 pages), source code, and slides.
 - January 19–22, 2027. Presentation during TD class.
 
