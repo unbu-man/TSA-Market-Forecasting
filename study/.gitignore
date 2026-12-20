@@ -1,0 +1,10 @@
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+*.zip
+*.csv
+output/
+data/
+.venv/
+__pycache__/

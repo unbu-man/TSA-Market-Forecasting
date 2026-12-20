@@ -6,8 +6,11 @@ __pycache__/
 .Rhistory
 .RData
 .Rproj.user/
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-/notebooks/tsa_colab_inputs.zip
+/data/raw/
+/data/processed/
+/results/
+/figures/
+/report/empirical_results.md
+tsa_colab_inputs.zip
+tsa-live-forecasts.csv
+tsa-*-results.zip

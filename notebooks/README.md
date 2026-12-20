@@ -1,12 +1,10 @@
-# Learning guide
+# Choose a notebook
 
-The executable R and Python scripts are the canonical research implementation. Read them in order, not as a black box.
+| Notebook | Inputs | Purpose |
+| --- | --- | --- |
+| [TSA_Practice.ipynb](TSA_Practice.ipynb) | Python 3.10+ and simulated prices provided in the notebook | Work through three forecasts, measure errors and select rules without using future observations. |
+| [TSA-Market-Forecasting-Colab.ipynb](TSA-Market-Forecasting-Colab.ipynb) | Google Colab and the original private input archive | Reproduce the research experiment, inspect Box–Jenkins diagnostics or maintain a private live forecast log. |
 
-1. [Data acquisition](../src/Python/download_data.py) and [validation](../src/Python/prepare_data.py).
-2. [R characterization](../src/R/characterize.R): time plots, ACF/PACF, stationarity, trend and characteristic roots.
-3. [R forecasting](../src/R/forecast.R): derive and compare classical models.
-4. [Python nonlinear forecasting](../src/Python/nonlinear.py): construct past-only features, compare lag-only versus OHLC-augmented models.
-5. [Evaluation](../src/Python/evaluate.py): chronological selection, lock and paired error differences; simulated P/L.
-6. [Report generator](../src/Python/render_report.py): results only when real outputs exist.
+For the original experiment, follow the [runbook](../RUNBOOK.md). Keep the archive, forecast logs and any Colab copies containing market data private.
 
-Scripts are not executed notebooks. No output cells are fabricated.
+For an R-first exercise, open the [RStudio project](../study/TSA_Market.Rproj) and follow the [study guide](../study/TSA_Study_Guide.pdf).

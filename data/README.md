@@ -1,6 +1,6 @@
 # Data acquisition and preparation
 
-Candidate source: https://www.dukascopy.com/swiss/english/marketwatch/historical/
+Data source: https://www.dukascopy.com/swiss/english/marketwatch/historical/
 
 Daily UTC bid OHLC, BTC/USD and XAU/USD, requested 2020-01-01 to 2026-11-30 inclusive. Downloader documentation: https://www.dukascopy-node.app/config/cli and https://www.dukascopy-node.app/output-formats.
 
@@ -19,4 +19,4 @@ The downloader records the exact version and hashes, refuses to overwrite raw fi
 
 Outputs: data/raw/{btcusd,xauusd}.csv and manifests, separate train/validation/test processed CSVs, results/data_quality.json. Data files are ignored in Git. Do not open test prices while selecting models. Review the [acceptance gate](quality_checklist.md); calendar verification is still manual.
 
-The downloader has not been executed successfully against the live provider in this environment (DNS resolution failed). No historical data or empirical results are committed yet. Synthetic unit-test rows are solely for software testing.
+The [published report](../report/tsa-market-forecasting-report-public.pdf) summarizes the completed study. The original market data and individual forecasts remain private. Use the [RStudio demo](../study/START.R) for a self-contained practice run.
