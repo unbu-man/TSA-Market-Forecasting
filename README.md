@@ -2,7 +2,29 @@
 
 **Can we forecast the next daily closing price more accurately than repeating the last close?**
 
-This AMSI51TSA project compares twelve forecasting rules for Bitcoin (BTC/USD) and gold (XAU/USD). Each forecast uses only observations available before the next active session. We also compare choosing a separate rule for each market with choosing one rule for both.
+This AMSI51TSA project predicts the next eligible daily closing bid price in USD for Bitcoin (BTC/USD) and gold (XAU/USD). The no-change benchmark predicts that the next close equals the latest completed close. The original study compares twelve forecasting rules, evaluates separate versus common model choices, and uses only information available before each target session.
+
+## What this project uses
+
+| Part | Tools and purpose |
+| --- | --- |
+| Teaching demo | R and RStudio. The `study/` project uses simulated prices, so you can practice without private market data. |
+| Original research pipeline | Python for acquisition, preparation, random forests, evaluation and report generation; R for classical time-series characterization and AR/MA/ARMA/ARIMA forecasts. |
+| Practice notebook | Python in Jupyter or Google Colab with simulated prices. |
+| Research notebook | Google Colab with Python and R. The completed historical run requires the private `tsa_colab_inputs.zip` archive. |
+| Data | Daily Dukascopy bid candles. Raw market data and forecast logs are not stored in this GitHub repository. |
+
+## Clone the project
+
+The repository is public, so cloning it does not require a GitHub token:
+
+```bash
+cd ~/Desktop
+git clone https://github.com/unbu-man/TSA-Market-Forecasting.git
+cd TSA-Market-Forecasting
+```
+
+To update the same copy later, run `git pull --ff-only origin main` from inside the project folder. Cloning brings down files tracked by GitHub; it does not include the private market-data archive.
 
 ## Start with the RStudio demo
 
@@ -39,3 +61,5 @@ The [team proposal](report/I5AMA-Group_Veasna-PRIM-Seakyarith-NGO-SUM-Devith_AMS
 - [Reproduction instructions](RUNBOOK.md) · [Original Colab notebook](notebooks/TSA-Market-Forecasting-Colab.ipynb) · [Data requirements](data/README.md)
 
 The original [research pipeline](src/Python/run_pipeline.py) uses R for classical forecasting and Python for preparation, random forests and evaluation. The Colab reproduction requires the private `tsa_colab_inputs.zip` archive. The study folder recomputes choices for practice and keeps its outputs separate. Keep raw quotes, private inputs and forecast logs off GitHub.
+
+The notebook’s existing live-tracking cells use the historical locked choices (zero return for BTC/USD and expanding historical mean for XAU/USD). They are not the separate 252-session median versus no-change prospective test described in the [roadmap](ROADMAP.md). Keep the two experiments’ forecast logs and conclusions separate.
