@@ -1,22 +1,14 @@
 # Bitcoin and gold forecasting
 
-**Can we forecast the next daily closing price more accurately than repeating the last close?**
+## What is this project?
 
-This AMSI51TSA project predicts the next eligible daily closing bid price in USD for Bitcoin (BTC/USD) and gold (XAU/USD). The no-change benchmark predicts that the next close equals the latest completed close. The original study compares twelve forecasting rules, evaluates separate versus common model choices, and uses only information available before each target session.
+We try to predict the next eligible daily closing bid price in USD for Bitcoin (BTC/USD) and gold (XAU/USD). We compare each forecast with a simple baseline called **no-change**: it predicts that the next close will equal the latest completed close.
 
-## What this project uses
+The project uses **R and Python**. It has a practice demo that works with made-up prices and a separate research pipeline that needs private market data.
 
-| Part | Tools and purpose |
-| --- | --- |
-| Teaching demo | R and RStudio. The `study/` project uses simulated prices, so you can practice without private market data. |
-| Original research pipeline | Python for acquisition, preparation, random forests, evaluation and report generation; R for classical time-series characterization and AR/MA/ARMA/ARIMA forecasts. |
-| Practice notebook | Python in Jupyter or Google Colab with simulated prices. |
-| Research notebook | Google Colab with Python and R. The completed historical run requires the private `tsa_colab_inputs.zip` archive. |
-| Data | Daily Dukascopy bid candles. Raw market data and forecast logs are not stored in this GitHub repository. |
+## Get a copy
 
-## Clone the project
-
-The repository is public, so cloning it does not require a GitHub token:
+This GitHub repository is public, so cloning it does not need a token:
 
 ```bash
 cd ~/Desktop
@@ -24,42 +16,70 @@ git clone https://github.com/unbu-man/TSA-Market-Forecasting.git
 cd TSA-Market-Forecasting
 ```
 
-To update the same copy later, run `git pull --ff-only origin main` from inside the project folder. Cloning brings down files tracked by GitHub; it does not include the private market-data archive.
+If you already cloned it, update your copy with:
 
-## Start with the RStudio demo
+```bash
+cd ~/Desktop/TSA-Market-Forecasting
+git pull --ff-only origin main
+```
 
-1. Download or clone the repository. Open [study/TSA_Market.Rproj](study/TSA_Market.Rproj) in RStudio.
-2. Open [START.R](study/START.R). Run section 1 to forecast the next close from 100, 105 and 121. Change the actual close from 125 to 134 and watch which errors change.
-3. Click **Source** to run all ten R models on simulated prices. Open `output/demo_10/training.pdf` in the study folder, then compare `validation.csv` with `test.csv`.
+## Choose what you want to do
 
-The default demo needs only R. Follow page 6 of the [study guide](study/TSA_Study_Guide.pdf) to add the two Python random forests. For a shorter Python exercise, open the [practice notebook](notebooks/TSA_Practice.ipynb). Both exercises work without private data.
+### I want to learn the basics
 
-| Explore | What to look for |
+Start with the RStudio demo. It uses simulated prices, so you do not need the private market data.
+
+1. Open [study/TSA_Market.Rproj](study/TSA_Market.Rproj) in RStudio.
+2. Open [study/START.R](study/START.R).
+3. Run section 1 to see a simple forecast and its error. Then use **Source** to run the ten R models.
+4. Read the [study guide](study/TSA_Study_Guide.pdf) as you go.
+
+For a Python exercise, open [notebooks/TSA_Practice.ipynb](notebooks/TSA_Practice.ipynb). It also uses simulated prices.
+
+### I want to see what code does what
+
+| File | What it does |
 | --- | --- |
-| [Data in R](study/R/01_data.R) | Turn daily closes into log returns and keep the dates in order. |
-| [Models in R](study/R/02_models.R) | Read ACF and PACF plots, then compare benchmarks, trends, AR, MA, ARMA and ARIMA. |
-| [Forests in Python](study/Python/forests.py) | Test whether the previous session’s price range, intraday return and opening gap help forecasts. |
-| [Evaluation in R](study/R/03_evaluation.R) | Select rules by validation MASE and compare absolute errors on later sessions. |
+| [study/R/01_data.R](study/R/01_data.R) | Keeps close dates in order and calculates log returns. |
+| [study/R/02_models.R](study/R/02_models.R) | Runs benchmark, trend, AR, MA, ARMA, and ARIMA forecasts. |
+| [study/Python/forests.py](study/Python/forests.py) | Tries two random-forest models. |
+| [study/R/03_evaluation.R](study/R/03_evaluation.R) | Selects models with validation data and scores later forecasts. |
+| [src/Python/prepare_data.py](src/Python/prepare_data.py) | Checks and prepares research data. |
+| [src/Python/run_pipeline.py](src/Python/run_pipeline.py) | Runs the research pipeline. |
+| [src/R/characterize.R](src/R/characterize.R) and [src/R/forecast.R](src/R/forecast.R) | Analyze the series and run classical forecasting models. |
 
-## What the original study found
+### I want to reproduce the original 2026 study
 
-The original experiment trained on 2020–2024, selected models in 2025 and held back January–November 2026 for testing. The common rule used the historical mean of each market’s log returns.
+1. Open [notebooks/TSA-Market-Forecasting-Colab.ipynb](notebooks/TSA-Market-Forecasting-Colab.ipynb) in Google Colab and select a CPU runtime.
+2. Follow the [runbook](RUNBOOK.md).
+3. When Colab asks, provide your **private** `tsa_colab_inputs.zip` archive. It is not stored in GitHub and will not appear after cloning.
 
-| Market | Test sessions | Selected rule | Log-return MAE versus the common rule | Total absolute dollar error versus no-change |
-| --- | ---: | --- | --- | --- |
-| Bitcoin | 334 | Zero return | 0.47% lower, with a 95% interval for the difference that included zero | Tied on every date |
-| Gold | 285 | Historical mean | Identical | $33.08 higher across all dates |
+The notebook uses Python and R. Do not upload the private archive to GitHub or share notebook outputs that contain market prices or forecast-level records.
 
-Bitcoin’s zero-return forecast repeats the last close. That explains why it tied no-change while slightly improving on the historical mean. For gold, no-change was closer by about $0.12 per session on average.
+### I want to use real market closes
 
-The [team proposal](report/I5AMA-Group_Veasna-PRIM-Seakyarith-NGO-SUM-Devith_AMSI51TSA_Bitcoin-and-Gold_Proposal.pdf) also describes a separate 252-session median pilot in December. Its results are outside the original twelve-model test.
+The report includes one December pilot comparing a 252-session median forecast with no-change. That is only one observation per market; the multi-date prospective test is still pending. The existing live-tracking cells in the Colab notebook use the original locked choices (zero return for Bitcoin and expanding historical mean for gold). Those are a separate experiment. See the [roadmap](ROADMAP.md) for the steps and status.
 
-## Research materials
+## What did the original study find?
 
-- [Report](report/tsa-market-forecasting-report-public.pdf) · [Presentation](presentation/tsa-market-forecasting-presentation.pptx) · [Course roadmap and deadlines](ROADMAP.md)
-- [Literature review](literature_review/README.md) · [Mathematical derivations](mathematical_theory/derivations.md) · [Model settings](config/experiment.json)
-- [Reproduction instructions](RUNBOOK.md) · [Original Colab notebook](notebooks/TSA-Market-Forecasting-Colab.ipynb) · [Data requirements](data/README.md)
+The historical experiment trained on 2020–2024, selected models using 2025, and evaluated January–November 2026. This is a historical evaluation, not proof that the models will work on future dates.
 
-The original [research pipeline](src/Python/run_pipeline.py) uses R for classical forecasting and Python for preparation, random forests and evaluation. The Colab reproduction requires the private `tsa_colab_inputs.zip` archive. The study folder recomputes choices for practice and keeps its outputs separate. Keep raw quotes, private inputs and forecast logs off GitHub.
+| Market | Test dates | Result against the common model | Result against no-change |
+| --- | ---: | --- | --- |
+| BTC/USD | 334 | The selected zero-return rule had 0.47% lower log-return MAE; the paired 95% interval included zero. | Zero return repeats the last close, so it tied no-change on every date. |
+| XAU/USD | 285 | Both approaches selected the historical mean and tied. | No-change had $33.08 lower total absolute dollar error. |
 
-The notebook’s existing live-tracking cells use the historical locked choices (zero return for BTC/USD and expanding historical mean for XAU/USD). They are not the separate 252-session median versus no-change prospective test described in the [roadmap](ROADMAP.md). Keep the two experiments’ forecast logs and conclusions separate.
+MAE is the average size of a forecast error. See the [report](report/tsa-market-forecasting-report-public.pdf) for more detail.
+
+## Files to open next
+
+- [Project roadmap](ROADMAP.md)
+- [Report](report/tsa-market-forecasting-report-public.pdf)
+- [Literature review](literature_review/README.md)
+- [Data sources and privacy](data/README.md)
+- [Model settings](config/experiment.json)
+- [Slides](presentation/tsa-market-forecasting-presentation.pptx)
+
+Raw market files, the private Colab archive, and saved forecast logs stay outside GitHub. Keep them in a private location and provide them to Colab only when you run the research notebook.
+
+To push your own edits, first make sure your GitHub account has write access to this repository. You can check a GitHub CLI login with `gh auth status`. Clone is public; pushing requires authentication.
